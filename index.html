@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dragon · Decentralized P2P Network</title>
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 6 58 54H6Z' fill='none' stroke='%2322d3ee' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- Logo: triangle with a dragon breaking out through its right edge -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="glow"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <symbol id="logo" viewBox="0 0 64 64">
+      <path d="M32 7 58 54H6Z" fill="none" stroke="#14b8a6" stroke-width="2.4" stroke-linejoin="round" opacity=".7"/>
+      <g filter="url(#glow)" fill="none" stroke="#22d3ee" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 50C24 40 36 44 37 33S31 21 38 14" stroke-width="3.2"/>
+        <path d="M38 14l9-5-3 8 7 1-9 5" stroke-width="2.4"/>
+        <path d="M28 40l-9-6 4 9M35 28l10 0-6 7" stroke-width="2" opacity=".8"/>
+      </g>
+      <circle cx="43" cy="15" r="1.4" fill="#a5f3fc"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <aside class="side">
+    <a class="brand" href="#" data-act="nav" data-v="home"><svg class="logo"><use href="#logo"/></svg><span>Dragon</span></a>
+    <nav id="nav" aria-label="Main"></nav>
+    <button class="cta" data-act="compose">Create Dragon Post</button>
+  </aside>
+
+  <header class="top">
+    <input id="q" type="search" placeholder="Search peers, encrypted files, topics..." aria-label="Search" autocomplete="off">
+    <div class="bellwrap">
+      <button class="icon" data-act="bell" aria-label="Node alerts">🔔<i id="bellN" class="dot">3</i></button>
+      <div id="alerts" class="drop" hidden></div>
+    </div>
+    <div class="me"><span class="av">D</span><div><b>Dragon Node</b><small id="nodeId">12D3Koo…</small></div></div>
+  </header>
+
+  <main id="view"></main>
+  <aside class="right" id="right"></aside>
+</div>
+
+<div id="modal" class="modal" hidden>
+  <form class="sheet" id="composer">
+    <h2>Create Dragon Post</h2>
+    <textarea id="cText" rows="4" placeholder="Share with the network…" maxlength="500"></textarea>
+    <div class="row">
+      <label>Topic <input id="cTopic" value="#p2p" maxlength="24"></label>
+      <label>Attach file <input id="cFile" type="file"></label>
+    </div>
+    <p class="hint">Attached files are encrypted with AES-256-GCM in your browser, split into chunks, then announced to peers. Only metadata is posted.</p>
+    <label class="chk" id="rulesBox"><input type="checkbox" id="cRules"> I agree to the community guidelines</label>
+    <div class="row end"><button type="button" class="ghost" data-act="close">Cancel</button><button class="cta sm" type="submit">Publish</button></div>
+  </form>
+</div>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
